@@ -1,7 +1,18 @@
 import { useState } from "react";
 import Icon from "./Icon";
+import { platformDetails } from "./platformCatalog";
 import type { ProductCopy, ProductLanguage } from "./content";
 import siteLinks from "@/data/siteLinks.json";
+
+/** Ordered platform strip under the hero: the six most common entry points. */
+const railPlatforms = [
+  "codex",
+  "opencode",
+  "qoder",
+  "dsh",
+  "zcode",
+  "minimax-code",
+].map(platformDetails);
 
 export function ProductHeader({
   copy,
@@ -17,10 +28,18 @@ export function ProductHeader({
     <header className="product-header">
       <div className="container header-inner">
         <a href="#top" className="brand" aria-label="NIMO Engineering">
-          <img src="./nimo-mascot.png" alt="" width="40" height="54" />
+          <img
+            src="./nimo-mascot.png"
+            alt=""
+            width="40"
+            height="54"
+            decoding="async"
+            fetchPriority="high"
+          />
           <span>NIMO</span>
         </a>
         <nav
+          id="site-nav"
           className={open ? "header-nav is-open" : "header-nav"}
           aria-label={language === "zh" ? "主导航" : "Main navigation"}
         >
@@ -46,6 +65,7 @@ export function ProductHeader({
             className="mobile-menu"
             aria-label={copy.menu}
             aria-expanded={open}
+            aria-controls="site-nav"
             onClick={() => setOpen(!open)}
           >
             <Icon name="menu" />
@@ -134,6 +154,7 @@ export function ProductHero({ copy }: { copy: ProductCopy }) {
           <p className="hero-intro">{copy.intro}</p>
           <div className="hero-actions">
             <a href="#install" className="button button-primary">
+              <Icon name="download" />
               {copy.download}
             </a>
             <a href="#workflow" className="text-link">
@@ -148,16 +169,18 @@ export function ProductHero({ copy }: { copy: ProductCopy }) {
       <div className="container">
         <div className="platform-rail">
           <strong>{copy.rail}</strong>
-          <div>
-            {[
-              "Codex",
-              "OpenCode",
-              "Qoder",
-              "DeepSeek Harness",
-              "ZCode",
-              "MiniMax Code",
-            ].map((name) => (
-              <span key={name}>{name}</span>
+          <div className="rail-items">
+            {railPlatforms.map((platform) => (
+              <span className="rail-item" key={platform.id}>
+                <img
+                  src={platform.logo}
+                  alt=""
+                  width="19"
+                  height="19"
+                  loading="lazy"
+                />
+                {platform.name}
+              </span>
             ))}
           </div>
         </div>
@@ -182,9 +205,11 @@ export function ProductHero({ copy }: { copy: ProductCopy }) {
 
 export function ProductFooter({
   copy,
+  language,
   version,
 }: {
   copy: ProductCopy;
+  language: ProductLanguage;
   version: string;
 }) {
   return (
@@ -193,12 +218,23 @@ export function ProductFooter({
         NIMO<span>Engineering</span>
       </a>
       <p>{copy.footer}</p>
-      <nav className="related-sites" aria-label="NIMO Software">
-        {siteLinks.filter((site) => site.id !== "nimo-engineering").map((site) => <a href={site.url} key={site.id}>{site.name}</a>)}
-      </nav>
       <span>
         © {new Date().getFullYear()} {copy.rights} · v{version}
       </span>
+      <nav className="related-sites" aria-label={language === "zh" ? "NIMO 家族" : "NIMO family"}>
+        <span className="related-sites-label" aria-hidden="true">{language === "zh" ? "NIMO 家族" : "NIMO family"}</span>
+        {siteLinks.map((site) => {
+          const label = language === "zh" ? site.name : site.nameEn;
+          return site.id === "nimo-engineering"
+            ? <a href={site.url} key={site.id} aria-current="page">{label}</a>
+            : (
+              <a href={site.url} key={site.id}>
+                {label}
+                {site.id === "zjic-homepage" ? <span className="external-mark" aria-hidden="true"> ↗</span> : null}
+              </a>
+            );
+        })}
+      </nav>
     </footer>
   );
 }

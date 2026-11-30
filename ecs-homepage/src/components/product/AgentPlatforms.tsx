@@ -42,10 +42,11 @@ export default function AgentPlatforms({
                   height="32"
                   alt=""
                   loading="lazy"
+                  decoding="async"
                   className="agent-logo"
                 />
               <strong>{agent.name}</strong>
-              <Icon name="chevron" size={18} />
+              <Icon name="chevron" size={18} className="row-chevron" />
             </button>
           ))}
         </div>
@@ -55,7 +56,7 @@ export default function AgentPlatforms({
             aria-expanded={expanded}
             aria-controls="agent-options"
           >
-            <Icon name="flow" size={27} />
+            <Icon name="flow" size={27} className="more-icon" />
             <span>{expanded ? copy.less : copy.more}</span>
             <span className={expanded ? "rotate-up" : "rotate-down"}>
               <Icon name="chevron" size={18} />
@@ -63,44 +64,46 @@ export default function AgentPlatforms({
           </button>
         </div>
         <div className="agent-detail" aria-live="polite" aria-atomic="true">
-          <div className="agent-detail-heading">
-            <img className="agent-logo" src={platform.logo} width="44" height="44" alt="" />
-            <span>{language === "zh" ? "工程技能 · 平台接入" : "ENGINEERING SKILLS · PLATFORM SETUP"}</span>
+          <div key={platform.id} className="agent-detail-content">
+            <div className="agent-detail-heading">
+              <img className="agent-logo" src={platform.logo} width="44" height="44" alt="" decoding="async" />
+              <span>{language === "zh" ? "工程技能 · 平台接入" : "ENGINEERING SKILLS · PLATFORM SETUP"}</span>
+            </div>
+            <h3>{platform.name}</h3>
+            <p className="agent-method">
+              {language === "zh"
+                ? "用熟悉的工具，完成更可靠的工程计算。"
+                : "Reliable engineering, with the tools you know."}
+            </p>
+            <p className="agent-summary">
+              {language === "zh"
+                ? `将 Nimo 工程技能接入 ${platform.name}，从整理参考资料、梳理计算方法到校核结果，延续你已有的工作习惯。`
+                : `Connect Nimo engineering skills to ${platform.name}. Organize references, work through calculation methods and verify results within your existing workflow.`}
+            </p>
+            <dl>
+              <div>
+                <dt>{copy.method}</dt>
+                <dd>
+                  {platformMethod(selected, language)}
+                </dd>
+              </div>
+              <div>
+                <dt>{copy.location}</dt>
+                <dd>
+                  {language === "zh"
+                    ? "工程资料、计算分析与成果校核"
+                    : "Engineering sources, calculation and review"}
+                </dd>
+              </div>
+            </dl>
+            <ol className="agent-setup-steps">
+              {copy.steps.map((step, index) => <li key={step}><span>0{index + 1}</span>{step}</li>)}
+            </ol>
+            <a className="button button-primary" href="#install">
+              {copy.details}
+              <Icon name="arrow" />
+            </a>
           </div>
-          <h3>{platform.name}</h3>
-          <p className="agent-method">
-            {language === "zh"
-              ? "用熟悉的工具，完成更可靠的工程计算。"
-              : "Reliable engineering, with the tools you know."}
-          </p>
-          <p className="agent-summary">
-            {language === "zh"
-              ? `将 Nimo 工程技能接入 ${platform.name}，从整理参考资料、梳理计算方法到校核结果，延续你已有的工作习惯。`
-              : `Connect Nimo engineering skills to ${platform.name}. Organize references, work through calculation methods and verify results within your existing workflow.`}
-          </p>
-          <dl>
-            <div>
-              <dt>{copy.method}</dt>
-              <dd>
-                {platformMethod(selected, language)}
-              </dd>
-            </div>
-            <div>
-              <dt>{copy.location}</dt>
-              <dd>
-                {language === "zh"
-                  ? "工程资料、计算分析与成果校核"
-                  : "Engineering sources, calculation and review"}
-              </dd>
-            </div>
-          </dl>
-          <ol className="agent-setup-steps">
-            {copy.steps.map((step, index) => <li key={step}><span>0{index + 1}</span>{step}</li>)}
-          </ol>
-          <a className="button button-primary" href="#install">
-            {copy.details}
-            <Icon name="arrow" />
-          </a>
         </div>
       </div>
       <p className="compatibility">

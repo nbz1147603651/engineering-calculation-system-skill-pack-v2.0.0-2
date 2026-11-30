@@ -39,7 +39,7 @@ export default function App() {
         />
         <Installation copy={copy} language={language} selected={platform} />
       </main>
-      <ProductFooter copy={copy} version={APP_VERSION} />
+      <ProductFooter copy={copy} language={language} version={APP_VERSION} />
     </div>
   );
 }

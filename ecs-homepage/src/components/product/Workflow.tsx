@@ -62,7 +62,7 @@ export default function Workflow({
         aria-labelledby={`route-tab-${route}`}
         tabIndex={0}
       >
-        <ol>
+        <ol key={route} className="workflow-panel-stages">
           {stageIndices.map((index) => (
             <li key={index}>
               <span className="timeline-dot" />

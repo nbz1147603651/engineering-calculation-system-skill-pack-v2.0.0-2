@@ -25,14 +25,16 @@ function PlatformInstallation({
     <section className="install-section" id="install">
       <div className="container install-layout">
         <div className="install-intro">
-          <img
-            src="./nimo-mascot.png"
-            width="76"
-            height="106"
-            alt="Nimo"
-            loading="lazy"
-          />
-          <h2>{copy.installTitle}</h2>
+          <div className="install-heading">
+            <img
+              src="./nimo-mascot.png"
+              width="62"
+              height="86"
+              alt="Nimo"
+              loading="lazy"
+            />
+            <h2>{copy.installTitle}</h2>
+          </div>
           <p>{copy.installIntro}</p>
           <ol>
             {copy.steps.map((step) => (

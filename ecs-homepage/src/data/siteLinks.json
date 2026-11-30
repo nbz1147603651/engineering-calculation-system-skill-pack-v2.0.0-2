@@ -1,8 +1,9 @@
 [
-  { "id": "brand", "name": "NIMO Software", "url": "https://nimoagi.cn/" },
-  { "id": "nimo-cad", "name": "NIMO CAD", "url": "https://nimoagi.cn/cad/" },
-  { "id": "nimo-geovision", "name": "NIMO GeoVision", "url": "https://nimoagi.cn/geovision/" },
-  { "id": "nimo-engineering", "name": "NIMO Engineering", "url": "https://nimoagi.cn/engineering/" },
-  { "id": "zjic-homepage", "name": "ZJIC", "url": "https://zjic.site/" },
-  { "id": "personal-homepage", "name": "Portfolio", "url": "https://nimoagi.cn/homepage/" }
+  { "id": "brand", "name": "NIMO 总站", "nameEn": "NIMO", "url": "https://nimoagi.cn/nimo/" },
+  { "id": "nimo-cad", "name": "NIMO CAD", "nameEn": "NIMO CAD", "url": "https://nimoagi.cn/cad/" },
+  { "id": "translator", "name": "NIMO 翻译官", "nameEn": "NIMO Translator", "url": "https://nimoagi.cn/webclient/" },
+  { "id": "nimo-geovision", "name": "NIMO GeoVision", "nameEn": "NIMO GeoVision", "url": "https://nimoagi.cn/geovision/" },
+  { "id": "nimo-engineering", "name": "NIMO Engineering", "nameEn": "NIMO Engineering", "url": "https://nimoagi.cn/engineering/" },
+  { "id": "personal-homepage", "name": "倪某的小站", "nameEn": "Nimo's journal", "url": "https://nimoagi.cn/homepage/" },
+  { "id": "zjic-homepage", "name": "ZJIC", "nameEn": "ZJIC", "url": "https://zjic.site/" }
 ]

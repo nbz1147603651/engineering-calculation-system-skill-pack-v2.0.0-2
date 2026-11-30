@@ -1,6 +1,7 @@
 export default function Icon({
   name,
   size = 20,
+  className,
 }: {
   name:
     | "arrow"
@@ -13,6 +14,7 @@ export default function Icon({
     | "menu"
     | "chevron";
   size?: number;
+  className?: string;
 }) {
   const paths = {
     arrow: "M4 12h16m-6-6 6 6-6 6",
@@ -27,6 +29,7 @@ export default function Icon({
   };
   return (
     <svg
+      className={className}
       width={size}
       height={size}
       viewBox="0 0 24 24"
