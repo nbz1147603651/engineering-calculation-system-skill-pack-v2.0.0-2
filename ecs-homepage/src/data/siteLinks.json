@@ -1,6 +1,7 @@
 [
   { "id": "brand", "name": "NIMO 总站", "nameEn": "NIMO", "url": "https://nimoagi.cn/nimo/" },
   { "id": "nimo-cad", "name": "NIMO CAD", "nameEn": "NIMO CAD", "url": "https://nimoagi.cn/cad/" },
+  { "id": "nimo-web", "name": "NIMO Web", "nameEn": "NIMO Web", "url": "https://nimoagi.cn/nimo-web/" },
   { "id": "translator", "name": "NIMO 翻译官", "nameEn": "NIMO Translator", "url": "https://nimoagi.cn/webclient/" },
   { "id": "nimo-geovision", "name": "NIMO GeoVision", "nameEn": "NIMO GeoVision", "url": "https://nimoagi.cn/geovision/" },
   { "id": "nimo-engineering", "name": "NIMO Engineering", "nameEn": "NIMO Engineering", "url": "https://nimoagi.cn/engineering/" },

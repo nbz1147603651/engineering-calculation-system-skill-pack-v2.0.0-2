@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Icon from "./Icon";
 import { platformDetails } from "./platformCatalog";
 import type { ProductCopy, ProductLanguage } from "./content";
@@ -13,6 +13,7 @@ const railPlatforms = [
   "zcode",
   "minimax-code",
 ].map(platformDetails);
+const brandSite = siteLinks.find((site) => site.id === "brand");
 
 export function ProductHeader({
   copy,
@@ -24,8 +25,39 @@ export function ProductHeader({
   onLanguageChange: (value: ProductLanguage) => void;
 }) {
   const [open, setOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const nav = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const desktop = window.matchMedia("(min-width: 681px)");
+    const close = () => setOpen(false);
+    const closeOnOutsidePress = (event: PointerEvent) => {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) close();
+    };
+    nav.current?.querySelector("a")?.focus();
+    desktop.addEventListener("change", close);
+    document.addEventListener("pointerdown", closeOnOutsidePress);
+    return () => {
+      desktop.removeEventListener("change", close);
+      document.removeEventListener("pointerdown", closeOnOutsidePress);
+    };
+  }, [open]);
+
   return (
-    <header className="product-header">
+    <header
+      className="product-header"
+      ref={header}
+      onKeyDown={(event) => {
+        if (!open || event.key !== "Escape") return;
+        setOpen(false);
+        menuButton.current?.focus();
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+    >
       <div className="container header-inner">
         <a href="#top" className="brand" aria-label="NIMO Engineering">
           <img
@@ -40,10 +72,11 @@ export function ProductHeader({
         </a>
         <nav
           id="site-nav"
+          ref={nav}
           className={open ? "header-nav is-open" : "header-nav"}
           aria-label={language === "zh" ? "主导航" : "Main navigation"}
         >
-          <a className="brand-home-link" href={siteLinks[0].url}>NIMO Software <Icon name="arrow" size={14} /></a>
+          {brandSite && <a className="brand-home-link" href={brandSite.url}>NIMO Software <Icon name="arrow" size={14} /></a>}
           {["#overview", "#workflow", "#platforms"].map((href, index) => (
             <a key={href} href={href} onClick={() => setOpen(false)}>
               {copy.nav[index]}
@@ -63,10 +96,12 @@ export function ProductHeader({
           </a>
           <button
             className="mobile-menu"
+            type="button"
+            ref={menuButton}
             aria-label={copy.menu}
             aria-expanded={open}
             aria-controls="site-nav"
-            onClick={() => setOpen(!open)}
+            onClick={() => setOpen((previous) => !previous)}
           >
             <Icon name="menu" />
           </button>
