@@ -1,4 +1,4 @@
-"""Engineering Calculation System - one-click deployment console (CustomTkinter GUI).
+"""Engineering Calculation System one-click deployment console (PySide6).
 
 This package provides a clean desktop UI to:
   * detect whether each target agent program is installed on the machine

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -15,6 +16,16 @@ if str(TOOLS_ROOT) not in sys.path:
 
 from installer_gui import agents, config, deployer, detector  # noqa: E402
 from installer_gui.platform_contracts import CONTRACTS, CORE_FORBIDDEN_PATH_PARTS  # noqa: E402
+
+
+def test_source_console_reports_missing_qt_without_prompting_when_redirected() -> None:
+    result = subprocess.run(
+        [sys.executable, "-S", str(TOOLS_ROOT / "installer_gui/app.py")],
+        input="", capture_output=True, text=True, timeout=15,
+    )
+    assert result.returncode == 1
+    assert "python -m pip install PySide6" in result.stderr
+    assert "Traceback" not in result.stderr
 
 
 def _touch(root: Path, relative: str) -> Path:

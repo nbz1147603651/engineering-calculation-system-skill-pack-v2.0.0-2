@@ -29,18 +29,29 @@ def _ensure_package_importable() -> None:
 
 def _ensure_pyside6() -> None:
     try:
-        import PySide6  # noqa: F401
+        from PySide6 import QtWidgets  # noqa: F401
         return
-    except ImportError:
-        pass
+    except ImportError as error:
+        if getattr(sys, "frozen", False):
+            raise RuntimeError("The bundled Qt runtime could not load. Verify the installer checksum and run a fresh copy.") from error
+        if not isinstance(error, ModuleNotFoundError) or error.name != "PySide6":
+            raise SystemExit(f"The installed PySide6 runtime could not load: {error}") from error
 
-    print("PySide6 is not installed. It is required for the deployment console.")
-    answer = input("Install it now with `pip install PySide6`? [Y/n] ").strip().lower()
-    if answer in ("", "y", "yes"):
+    notice = "The source deployment console requires PySide6. Run `python -m pip install PySide6` and try again."
+    if sys.stdin is None or not sys.stdin.isatty():
+        raise SystemExit(notice)
+    print(notice)
+    try:
+        answer = input("Install PySide6 into the active Python environment now? [y/N] ").strip().lower()
+    except EOFError:
+        raise SystemExit(notice) from None
+    if answer not in ("y", "yes"):
+        raise SystemExit(1)
+    try:
         subprocess.run([sys.executable, "-m", "pip", "install", "PySide6"], check=True)
-        return
-    print("Aborting. Install PySide6 and re-run.")
-    raise SystemExit(1)
+        from PySide6 import QtWidgets  # noqa: F401
+    except (OSError, subprocess.CalledProcessError, ImportError) as error:
+        raise SystemExit(f"Could not start the deployment console after installing PySide6: {error}") from error
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -81,14 +81,11 @@ dist/release/
 ```
 
 The `ui-client` profile builds a self-contained `engineering-calc-system-installer-v<version>.exe`
-(~28 MB) that detects installed agents and deploys the skill pack to each in one
+that detects installed agents and deploys the skill pack to each in one
 click. It is included in the default `build_release.py` run; pass `--no-ui-client`
-to skip the PyInstaller step during fast iteration. The exe needs a system Python
-3.9+ on PATH (to run build_release.py) and the skill-pack repo path. It honors
-`ECS_REPO_ROOT`, searches parent folders near the exe, then uses any saved repo
-path; if none is valid, it starts without a popup and creates a local `workspace/`
-placeholder until the user chooses the repo with the **Repo...** button. See
-`docs/INSTALLER_GUI.md` for full details.
+to skip the PyInstaller step during fast iteration. The EXE carries Python, Qt,
+and the prebuilt skill profiles. Use the desired agent and its configured model
+to run the skill after deployment. See `docs/INSTALLER_GUI.md` for full details.
 
 publish files:
 

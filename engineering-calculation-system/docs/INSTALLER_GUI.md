@@ -29,8 +29,10 @@ python engineering-calculation-system/tools/installer_gui/app.py
 # or double-click engineering-calculation-system/tools/installer_gui/launch.bat
 ```
 
-Requires Python 3.9+ and `PySide6`. If `PySide6` is missing the console offers
-to install it on first run (`pip install PySide6`).
+Source mode requires Python and PySide6. If PySide6 is missing in an interactive
+terminal, confirm to install it into the active Python environment. Pip shows its
+own download progress. For scripts, install it before starting the console with
+`python -m pip install PySide6`.
 
 ## UI architecture
 
@@ -59,19 +61,10 @@ python tools/build_release.py --profile ui-client
 This produces `dist/ui-client/engineering-calc-system-installer-v<version>.exe`.
 Double-click to run, or copy it to any Windows machine and run there.
 
-Because the exe is a deployment tool and does not bundle the skill source, it
-needs the skill-pack repository folder (the one containing
-`tools/build_release.py`) before it can build release profiles. On startup it
-honors `ECS_REPO_ROOT`, searches parent folders near the exe, then uses any
-saved repo path. If none is valid, it starts without a popup and creates a local
-`workspace/` placeholder; use the **Repo...** button to select the real repo
-before building or deploying. The exe still needs a system Python 3.9+ on `PATH`
-to run `build_release.py` for skill-pack builds.
-
-```powershell
-$env:ECS_REPO_ROOT = "C:\path\to\engineering-calculation-system"
-.\engineering-calc-system-installer-v0.0.1.exe
-```
+The EXE includes Qt, Python, and the prebuilt engineering deployment profiles.
+It can deploy those profiles without a source checkout or system Python. To run
+the installed skill, open the corresponding agent and use its configured model.
+The deployment console has no GPU backend or local model payload.
 
 To rebuild the whole release (skill packs + UI exe) in one command, drop the
 `--profile` flag. Use `--no-ui-client` to skip the PyInstaller step during fast
