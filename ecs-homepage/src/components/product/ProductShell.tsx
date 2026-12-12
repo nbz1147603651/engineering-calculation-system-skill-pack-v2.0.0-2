@@ -92,7 +92,7 @@ export function ProductHeader({
             {language === "zh" ? "EN" : "中文"}
           </button>
           <a className="button button-primary header-download" href="#install">
-            {copy.download}
+            {copy.installLink}
           </a>
           <button
             className="mobile-menu"
@@ -112,66 +112,39 @@ export function ProductHeader({
 }
 
 function ClientPreview({ copy }: { copy: ProductCopy }) {
+  const [rise, setRise] = useState(4);
+  const length = 200;
+  const top = 111 - rise * 8;
+  const result = ((rise / length) * 100).toFixed(2) + "%";
   return (
-    <figure className="client-preview">
+    <figure className="client-preview calculation-sheet">
       <figcaption>{copy.preview}</figcaption>
-      <div className="preview-window">
-        <div className="preview-sidebar">
-          <strong>
-            NIMO
-            <br />
-            Engineering
-          </strong>
-          <div className="preview-nav">
-            <span className="active">
-              <Icon name="home" />
-              {copy.nav[0]}
-            </span>
-            <span>
-              <Icon name="plug" />
-              {copy.nav[2]}
-            </span>
-            <span>
-              <Icon name="flow" />
-              {copy.nav[1]}
-            </span>
-            <span>
-              <Icon name="log" />
-              {copy.guide}
-            </span>
-          </div>
-        </div>
-        <div className="preview-main">
-          <div className="preview-titlebar">
-            <i />
-            <i />
-            <i />
-          </div>
-          <div className="preview-content">
-            <h2>{copy.connect}</h2>
-            <p>{copy.shared}</p>
-            <div className="preview-table">
-              {["Codex", "OpenCode", "DeepSeek Harness"].map((name, index) => (
-                <div key={name}>
-                  <span
-                    className={
-                      index !== 1 ? "preview-check checked" : "preview-check"
-                    }
-                  >
-                    {index !== 1 && <Icon name="check" size={13} />}
-                  </span>
-                  <strong>{name}</strong>
-                  <span className="preview-state">{copy.previewState}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="preview-note">
-            <img src="./nimo-mascot.png" width="54" height="76" alt="Nimo" />
-            <strong>{copy.previewNote}</strong>
-          </div>
-        </div>
+      <div className="slope-drawing">
+        <svg viewBox="0 0 480 164" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.2">
+          <path d="M45 39V145M420 20V145M45 112H454" strokeDasharray="4 4" />
+          <path d="M45 137H420m-375-5 6 10m369-10 6 10" />
+          <path d={"M45 111H420V" + top + "Z"} fill="#f5e4ca" fillOpacity=".7" />
+          <line x1="45" y1="111" x2="420" y2={top} stroke="#aa702e" strokeWidth="2.6" />
+          <path d={"M437 111V" + top + "m-4 0h8m-8 " + (111-top) + "h8"} />
+          <circle cx="45" cy="111" r="3" fill="currentColor" />
+          <circle cx="420" cy={top} r="4" fill="#aa702e" stroke="white" />
+          <g stroke="none" fill="currentColor" fontSize="15" fontFamily="inherit">
+            <text x="232" y="156" textAnchor="middle">L = {length} m</text>
+            <text x="416" y={top - 12} textAnchor="end">Δh = {rise.toFixed(1)} m</text>
+          </g>
+        </svg>
       </div>
+      <label className="slope-control">
+        <span>{copy.rise} Δh</span>
+        <input type="range" min="1" max="10" step="0.5" value={rise}
+          aria-valuetext={rise.toFixed(1) + " m"} onChange={event => setRise(Number(event.target.value))} />
+        <strong>{rise.toFixed(1)} m</strong>
+      </label>
+      <div className="slope-result">
+        <span>{copy.slope} <i>i</i> = Δh / L = {rise.toFixed(1)} / {length}</span>
+        <output aria-label={copy.slope}>{result}</output>
+      </div>
+      <p>{copy.run} {length} m · {copy.adjust}</p>
     </figure>
   );
 }
@@ -190,7 +163,7 @@ export function ProductHero({ copy }: { copy: ProductCopy }) {
           <div className="hero-actions">
             <a href="#install" className="button button-primary">
               <Icon name="download" />
-              {copy.download}
+              {copy.installLink}
             </a>
             <a href="#workflow" className="text-link">
               {copy.explore}
