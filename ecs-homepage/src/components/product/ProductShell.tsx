@@ -68,7 +68,7 @@ export function ProductHeader({
             decoding="async"
             fetchPriority="high"
           />
-          <span>NIMO</span>
+          <span>NIMO<span className="brand-product"> Engineering</span></span>
         </a>
         <nav
           id="site-nav"
@@ -118,16 +118,22 @@ function ClientPreview({ copy }: { copy: ProductCopy }) {
   const result = ((rise / length) * 100).toFixed(2) + "%";
   return (
     <figure className="client-preview calculation-sheet">
-      <figcaption>{copy.preview}</figcaption>
+      <figcaption>
+        <svg width="37" height="24" viewBox="0 0 37 24" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
+          <path d="M2 21 35 3v18H2ZM29 21v-6h6M2 12h7v3" />
+        </svg>
+        {copy.preview}
+      </figcaption>
       <div className="slope-drawing">
         <svg viewBox="0 0 480 164" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.2">
           <path d="M45 39V145M420 20V145M45 112H454" strokeDasharray="4 4" />
           <path d="M45 137H420m-375-5 6 10m369-10 6 10" />
-          <path d={"M45 111H420V" + top + "Z"} fill="#f5e4ca" fillOpacity=".7" />
-          <line x1="45" y1="111" x2="420" y2={top} stroke="#aa702e" strokeWidth="2.6" />
+          <path d={"M45 111H420V" + top + "Z"} fill="var(--orange)" fillOpacity=".08" />
+          <line x1="45" y1="111" x2="420" y2={top} className="slope-line" stroke="var(--orange)" strokeWidth="2.2" />
           <path d={"M437 111V" + top + "m-4 0h8m-8 " + (111-top) + "h8"} />
-          <circle cx="45" cy="111" r="3" fill="currentColor" />
-          <circle cx="420" cy={top} r="4" fill="#aa702e" stroke="white" />
+          <path d="M45 111H420" />
+          <circle cx="45" cy="111" r="4" fill="white" stroke="var(--orange)" />
+          <circle cx="420" cy={top} r="4" fill="white" stroke="var(--orange)" />
           <g stroke="none" fill="currentColor" fontSize="15" fontFamily="inherit">
             <text x="232" y="156" textAnchor="middle">L = {length} m</text>
             <text x="416" y={top - 12} textAnchor="end">Δh = {rise.toFixed(1)} m</text>
@@ -141,7 +147,10 @@ function ClientPreview({ copy }: { copy: ProductCopy }) {
         <strong>{rise.toFixed(1)} m</strong>
       </label>
       <div className="slope-result">
-        <span>{copy.slope} <i>i</i> = Δh / L = {rise.toFixed(1)} / {length}</span>
+        <span className="slope-equation">
+          <span>{copy.slope} <i>i</i> = Δh / L</span>
+          <span>= {rise.toFixed(1)} / {length}</span>
+        </span>
         <output aria-label={copy.slope}>{result}</output>
       </div>
       <p>{copy.run} {length} m · {copy.adjust}</p>
@@ -198,6 +207,7 @@ export function ProductHero({ copy }: { copy: ProductCopy }) {
         <div className="pillars">
           {copy.pillars.map(([title, text], index) => (
             <article key={title}>
+              <Icon className="pillar-icon" name={index === 0 ? "log" : index === 1 ? "flow" : "check"} size={40} />
               <h3>
                 <span>0{index + 1}</span>
                 {title}
