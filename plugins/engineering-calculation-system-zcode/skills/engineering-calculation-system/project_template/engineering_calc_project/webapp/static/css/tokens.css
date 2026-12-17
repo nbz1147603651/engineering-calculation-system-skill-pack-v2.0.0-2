@@ -3,24 +3,36 @@
  * Project-specific screens should use these variables instead of inventing palettes.
  */
 :root {
-    --ecs-color-bg: #f0f4f5;
+    --ecs-color-bg: #f4f2ed;
     --ecs-color-surface: #ffffff;
-    --ecs-color-surface-muted: #f8fafc;
-    --ecs-color-border: #d8dde0;
-    --ecs-color-border-light: #e8edee;
-    --ecs-color-text: #212b32;
-    --ecs-color-muted: #4c6272;
-    --ecs-color-muted-2: #768692;
-    --ecs-color-primary: #005eb8;
-    --ecs-color-primary-2: #003087;
-    --ecs-color-primary-light: #418ed8;
-    --ecs-color-accent: #ffb81c;
-    --ecs-color-accent-pale: #e8f1f8;
-    --ecs-color-pass: #007f3b;
-    --ecs-color-fail: #da291c;
-    --ecs-color-warn: #b8860b;
+    --ecs-color-surface-muted: #faf9f6;
+    --ecs-color-border: #d8d5cd;
+    --ecs-color-border-light: #e9e7e1;
+    --ecs-color-text: #232624;
+    --ecs-color-muted: #575b55;
+    --ecs-color-muted-2: #70736d;
+    --ecs-color-primary: #c83e17;
+    --ecs-color-primary-2: #a32b0a;
+    --ecs-color-primary-light: #e2613d;
+    --ecs-color-accent: #e8ac48;
+    --ecs-color-accent-pale: #fff1e9;
+    --ecs-color-pass: #136747;
+    --ecs-color-fail: #b22924;
+    --ecs-color-warn: #815311;
     --ecs-radius-sm: 2px;
     --ecs-radius-md: 4px;
-    --ecs-shadow-sm: 0 4px 8px rgba(0, 48, 135, 0.08);
-    --ecs-topbar-height: 68px;
+    --ecs-shadow-sm: 0 2px 5px rgb(42 38 29 / 5%);
+    --ecs-shadow-focus: 0 0 0 3px rgb(200 62 23 / 14%);
+    --ecs-topbar-height: 76px;
+    --bs-border-color: var(--ecs-color-border);
+    --bs-border-radius: var(--ecs-radius-md);
+    --bs-secondary-color: var(--ecs-color-muted);
+    --bs-code-color: var(--ecs-color-primary-2);
+    --bs-box-shadow-sm: var(--ecs-shadow-sm);
+    --bs-body-color: var(--ecs-color-text);
+    --bs-tertiary-bg: var(--ecs-color-surface-muted);
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    :root { --ecs-topbar-height: 110px; }
 }

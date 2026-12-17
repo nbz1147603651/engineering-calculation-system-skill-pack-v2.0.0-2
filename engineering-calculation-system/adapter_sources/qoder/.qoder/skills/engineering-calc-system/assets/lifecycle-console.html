@@ -2,25 +2,27 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工程计算系统 · 全生命周期控制台</title>
 <style>
   :root {
-    --p1: #3b82f6; --p2: #8b5cf6; --p3: #10b981;
-    --gate-nogo: #ef4444; --gate-search: #f97316;
-    --gate-proto: #f59e0b; --gate-prod: #10b981;
-    --surface: var(--color-surface, #1e1e2e);
-    --surface2: var(--color-surface-2, #282840);
-    --border: var(--color-border, #3a3a50);
-    --text: var(--color-text, #e4e4f0);
-    --text-muted: var(--color-text-muted, #9ca3af);
-    --accent: var(--color-accent, #6366f1);
+    --p1: #81bdf8; --p2: #ffb480; --p3: #5bd6b0;
+    --gate-nogo: #ff8379; --gate-search: #ffab74;
+    --gate-proto: #f59e0b; --gate-prod: #5bd6b0;
+    --surface: var(--color-surface, #161d22);
+    --surface2: var(--color-surface-2, #202a31);
+    --border: var(--color-border, #37454e);
+    --text: var(--color-text, #f5f1e8);
+    --text-muted: var(--color-text-muted, #aebbc2);
+    --accent: var(--color-accent, #ff985c);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; background: var(--surface); color: var(--text); padding: 1rem 1.25rem; font-size: 13px; }
 
   /* Header */
   .hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
-  .hdr h1 { font-size: 16px; font-weight: 700; background: linear-gradient(135deg, var(--p1), var(--p2), var(--p3)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-  .hdr-badge { font-size: 10px; padding: 3px 8px; border-radius: 12px; background: rgba(99,102,241,0.15); color: var(--accent); font-weight: 600; }
+  .hdr h1 { font-size: clamp(16px,2vw,21px); line-height: 1.4; font-weight: 650; border-left: 3px solid var(--accent); padding-left: 12px; }
+  .hdr-badge { font-size: 10px; padding: 3px 8px; border-radius: 12px; background: rgba(244,119,53,0.15); color: var(--accent); font-weight: 600; }
 
   /* Summary Bar */
   .sum-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin-bottom: 1rem; }
@@ -30,7 +32,7 @@
 
   /* Tabs */
   .tabs { display: flex; gap: 2px; margin-bottom: 1rem; background: var(--surface2); border-radius: 8px; padding: 2px; }
-  .tab { flex: 1; padding: 7px 8px; border: none; background: transparent; color: var(--text-muted); font-size: 11px; font-weight: 600; cursor: pointer; border-radius: 6px; transition: all 0.15s; }
+  .tab { flex: 1; padding: 7px 8px; border: none; background: transparent; color: var(--text-muted); font-size: 11px; font-weight: 600; cursor: pointer; border-radius: 6px; transition: transform .18s ease, background-color .18s, color .18s, border-color .18s; }
   .tab:hover { color: var(--text); background: rgba(255,255,255,0.05); }
   .tab.active { background: var(--accent); color: #fff; }
   .panel { display: none; }
@@ -45,7 +47,7 @@
   .stage-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px; }
 
   /* Stage Cards */
-  .stg { background: var(--surface2); border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px; cursor: pointer; transition: all 0.15s; position: relative; overflow: hidden; }
+  .stg { background: var(--surface2); border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px; cursor: pointer; transition: transform .18s ease, background-color .18s, color .18s, border-color .18s; position: relative; overflow: hidden; }
   .stg::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2.5px; }
   .stg.p1::before { background: var(--p1); } .stg.p2::before { background: var(--p2); } .stg.p3::before { background: var(--p3); }
   .stg:hover { border-color: var(--accent); transform: translateY(-1px); }
@@ -63,7 +65,7 @@
   .r-card h3 { font-size: 12px; font-weight: 600; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 6px; }
   .r-opt { display: flex; align-items: flex-start; gap: 7px; padding: 6px 8px; border-radius: 5px; cursor: pointer; transition: background 0.12s; margin-bottom: 3px; border: 1px solid transparent; }
   .r-opt:hover { background: rgba(255,255,255,0.04); }
-  .r-opt.sel { background: rgba(99,102,241,0.1); border-color: var(--accent); }
+  .r-opt.sel { background: rgba(244,119,53,0.1); border-color: var(--accent); }
   .r-radio { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--text-muted); flex-shrink: 0; margin-top: 2px; position: relative; }
   .r-opt.sel .r-radio { border-color: var(--accent); }
   .r-opt.sel .r-radio::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); position: absolute; top: 1.5px; left: 1.5px; }
@@ -74,7 +76,7 @@
   .route-res { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 0.8rem; margin-top: 0.75rem; }
   .route-res h3 { font-size: 12px; font-weight: 600; margin-bottom: 0.5rem; }
   .r-path { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-bottom: 0.5rem; }
-  .r-node { padding: 3px 8px; border-radius: 5px; font-size: 10px; font-weight: 700; background: rgba(99,102,241,0.15); color: var(--accent); }
+  .r-node { padding: 3px 8px; border-radius: 5px; font-size: 10px; font-weight: 700; background: rgba(244,119,53,0.15); color: var(--accent); }
   .r-arrow { color: var(--text-muted); font-size: 11px; }
   .r-note { font-size: 10px; color: var(--text-muted); line-height: 1.4; }
 
@@ -114,23 +116,23 @@
 
   /* Buttons */
   .btn-row { display: flex; gap: 6px; margin-top: 0.8rem; justify-content: flex-end; }
-  .btn { padding: 6px 14px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; border: none; transition: all 0.12s; }
+  .btn { padding: 6px 14px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; border: none; transition: transform .18s ease, background-color .18s, color .18s, border-color .18s; }
   .btn-p { background: var(--accent); color: #fff; }
   .btn-p:hover { opacity: 0.9; }
   .btn-s { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
   .btn-s:hover { border-color: var(--accent); }
 
   /* Import Panel */
-  .import-zone { background: var(--surface2); border: 2px dashed var(--border); border-radius: 10px; padding: 1.5rem; text-align: center; cursor: pointer; transition: all 0.2s; margin-bottom: 0.75rem; }
-  .import-zone:hover, .import-zone.dragover { border-color: var(--accent); background: rgba(99,102,241,0.05); }
+  .import-zone { background: var(--surface2); border: 2px dashed var(--border); border-radius: 10px; padding: 1.5rem; text-align: center; cursor: pointer; transition: transform .18s ease, background-color .18s, color .18s, border-color .18s; margin-bottom: 0.75rem; }
+  .import-zone:hover, .import-zone.dragover { border-color: var(--accent); background: rgba(244,119,53,0.05); }
   .import-zone .iz-icon { font-size: 28px; margin-bottom: 0.4rem; }
   .import-zone .iz-text { font-size: 12px; color: var(--text-muted); }
   .import-zone .iz-text strong { color: var(--accent); }
   .import-zone .iz-hint { font-size: 10px; color: var(--text-muted); margin-top: 0.3rem; }
 
   .import-formats { display: flex; gap: 6px; justify-content: center; margin-bottom: 0.75rem; flex-wrap: wrap; }
-  .fmt-chip { padding: 3px 10px; border-radius: 12px; font-size: 10px; font-weight: 600; background: rgba(99,102,241,0.1); color: var(--accent); border: 1px solid transparent; cursor: pointer; }
-  .fmt-chip.active { border-color: var(--accent); background: rgba(99,102,241,0.2); }
+  .fmt-chip { padding: 3px 10px; border-radius: 12px; font-size: 10px; font-weight: 600; background: rgba(244,119,53,0.1); color: var(--accent); border: 1px solid transparent; cursor: pointer; }
+  .fmt-chip.active { border-color: var(--accent); background: rgba(244,119,53,0.2); }
 
   .paste-area { width: 100%; min-height: 100px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; color: var(--text); font-size: 11px; font-family: 'Consolas', 'SF Mono', monospace; resize: vertical; margin-bottom: 0.75rem; }
   .paste-area:focus { outline: none; border-color: var(--accent); }
@@ -146,7 +148,7 @@
   .preview-val.err { color: var(--gate-nogo); }
 
   .batch-ops { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 6px; margin-bottom: 0.75rem; }
-  .batch-btn { background: var(--surface2); border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px; cursor: pointer; transition: all 0.15s; text-align: left; }
+  .batch-btn { background: var(--surface2); border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px; cursor: pointer; transition: transform .18s ease, background-color .18s, color .18s, border-color .18s; text-align: left; }
   .batch-btn:hover { border-color: var(--accent); }
   .batch-btn .bb-title { font-size: 11px; font-weight: 600; color: var(--text); }
   .batch-btn .bb-desc { font-size: 9px; color: var(--text-muted); margin-top: 2px; }
@@ -158,17 +160,69 @@
   .toast-msg { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); padding: 8px 16px; border-radius: 8px; font-size: 11px; font-weight: 600; z-index: 200; animation: toastIn 0.3s ease-out; }
   .toast-msg.success { background: rgba(16,185,129,0.9); color: #fff; }
   .toast-msg.error { background: rgba(239,68,68,0.9); color: #fff; }
-  .toast-msg.info { background: rgba(99,102,241,0.9); color: #fff; }
+  .toast-msg.info { background: rgba(244,119,53,0.9); color: #fff; }
   @keyframes toastIn { from { opacity: 0; transform: translateX(-50%) translateY(-10px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
 
   /* Detail Modal */
-  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 100; align-items: center; justify-content: center; }
-  .modal-bg.show { display: flex; }
-  .modal-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; max-width: 420px; width: 90%; max-height: 80vh; overflow-y: auto; }
+  .modal-bg { margin: auto; max-width: min(420px,90vw); width: 100%; border: 0; border-radius: 10px; background: var(--surface2); color: var(--text); }
+  .modal-bg::backdrop { background: #0009; }
+  .modal-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; width: 100%; max-height: 80vh; overflow-y: auto; }
   .modal-box h3 { font-size: 14px; font-weight: 600; margin-bottom: 0.75rem; }
   .modal-field { margin-bottom: 0.5rem; }
   .modal-field label { display: block; font-size: 10px; color: var(--text-muted); margin-bottom: 2px; font-weight: 500; }
   .modal-field input, .modal-field select { width: 100%; padding: 5px 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 5px; color: var(--text); font-size: 11px; }
+  /* The host can override the palette through its existing --color-* tokens. */
+  body { max-width: 1320px; margin-inline: auto; padding: clamp(14px, 3vw, 36px); line-height: 1.55; overflow-wrap: anywhere; }
+  .hdr, .phase-hdr, .btn-row, .gate-hdr { flex-wrap: wrap; gap: 8px; }
+  .sum-bar { border-block: 1px solid var(--border); gap: 0; padding-block: 12px; }
+  .sum-item { background: transparent; border: 0; border-radius: 0; min-width: 0; }
+  .sum-item + .sum-item { border-left: 1px solid var(--border); }
+  .sum-val, .stg-num { font-family: Consolas, "Microsoft YaHei", monospace; font-variant-numeric: tabular-nums; }
+  .sum-lbl, .phase-sub, .r-desc, .stg-desc, .gate-rule, .r-note, .t-item-title, .preview-row, .modal-field label { font-size: 12px; line-height: 1.6; }
+  .sum-lbl { margin-top: 5px; }
+  .tabs { padding: 0; gap: 0; border-bottom: 1px solid var(--border); background: none; border-radius: 0; }
+  .tab { min-height: 42px; padding-inline: 4px; border-radius: 0; font-size: 13px; position: relative; }
+  .tab.active { background: none; color: var(--accent); }
+  .tab.active::after { content: ""; position: absolute; inset: auto 0 -1px; height: 2px; background: currentColor; }
+  .phase-grp { margin-block: 22px; }
+  .phase-title, .gate-title, .r-card h3 { font-size: 15px; }
+  .stage-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,176px),1fr)); gap: 10px; }
+  .stg { padding: 14px; color: var(--text); text-align: start; font-family: inherit; }
+  .stg-num { font-size: 12px; }
+  .stg span { display: block; }
+  .stg-name { font-size: 14px; margin-block: 5px; font-weight: 650; }
+  .stg::before { height: 2px; }
+  .r-opt { padding-block: 10px; }
+  .r-lbl, .btn { font-size: 13px; }
+  .btn { min-height: 36px; }
+  .btn-p { background: #ba400a; }
+  .toast-msg.info { background: #9d3c12; }
+  .modal-box { box-shadow: 0 18px 80px #0005; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (min-width: 1000px) {
+    #g3 { grid-template-columns: repeat(5,minmax(0,1fr)); }
+  }
+  @media (max-width: 660px) {
+    .route-layout, .task-cols { grid-template-columns: minmax(0,1fr); }
+    .sum-bar { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .sum-item:nth-child(odd) { border: none; }
+    .stage-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .stg { padding: 10px; }
+    #g1 .stg:last-child { grid-column: 1 / -1; }
+    .tab { font-size: 12px; }
+    .phase-sub { flex-basis: 100%; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .panel.active, .modal-bg[open] .modal-box { animation: panelIn .26s cubic-bezier(.16,1,.3,1); }
+    .tab.active::after { animation: tabIn .24s ease-out; }
+    .btn:active { transform: scale(.98); }
+    @keyframes panelIn { from { opacity: .35; transform: translateY(6px); } }
+    @keyframes tabIn { from { transform: scaleX(.5); opacity: .4; } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::after, *::before { transition: none !important; animation: none !important; }
+    .stg:hover { transform: none; }
+  }
 </style>
 </head>
 <body>
@@ -176,7 +230,7 @@
 <div class="hdr">
   <h1 id="projTitle">工程计算系统 · 全生命周期控制台</h1>
   <div style="display:flex;align-items:center;gap:6px">
-    <button class="btn btn-s" onclick="swTab('im')" style="font-size:10px;padding:4px 10px"><span style="margin-right:4px">⬆</span>导入数据</button>
+    <button class="btn btn-s" onclick="swTab('im')"><span style="margin-right:4px">⬆</span>导入数据</button>
     <span class="hdr-badge" id="verBadge">v0.0.1</span>
   </div>
 </div>
@@ -189,11 +243,11 @@
 </div>
 
 <div class="tabs">
-  <button class="tab active" onclick="swTab('lc')">生命周期</button>
-  <button class="tab" onclick="swTab('rt')">路由决策</button>
-  <button class="tab" onclick="swTab('gt')">质量门禁</button>
-  <button class="tab" onclick="swTab('tk')">任务看板</button>
-  <button class="tab" onclick="swTab('im')">数据导入</button>
+  <button class="tab active" aria-controls="p-lc" onclick="swTab('lc')">生命周期</button>
+  <button class="tab" aria-controls="p-rt" onclick="swTab('rt')">路由决策</button>
+  <button class="tab" aria-controls="p-gt" onclick="swTab('gt')">质量门禁</button>
+  <button class="tab" aria-controls="p-tk" onclick="swTab('tk')">任务看板</button>
+  <button class="tab" aria-controls="p-im" onclick="swTab('im')">数据导入</button>
 </div>
 
 <!-- Panel: Lifecycle -->
@@ -322,7 +376,7 @@
 </div>
 
 <!-- Stage Detail Modal -->
-<div class="modal-bg" id="stageModal">
+<dialog class="modal-bg" id="stageModal" aria-labelledby="modalTitle">
   <div class="modal-box">
     <h3 id="modalTitle">阶段详情</h3>
     <div id="modalBody"></div>
@@ -331,7 +385,7 @@
       <button class="btn btn-p" onclick="startStage()">开始执行</button>
     </div>
   </div>
-</div>
+</dialog>
 
 <script>
 const D = window.__WIDGET_DATA__ || {};
@@ -441,8 +495,8 @@ function renderLifecycle() {
     STAGES.filter(s => s.phase === ph).forEach(s => {
       const st = stageStatus[s.id] || 'pending';
       const cls = 'stg p' + ph + (st === 'done' ? ' done' : st === 'current' ? ' cur' : '');
-      grid.innerHTML += `<div class="${cls}" onclick="showStageDetail('${s.id}')">
-        <div class="stg-num">${s.id}</div><div class="stg-name">${s.name}</div><div class="stg-desc">${s.desc}</div></div>`;
+      grid.innerHTML += `<button type="button" class="${cls}" onclick="showStageDetail('${s.id}')">
+        <span class="stg-num">${s.id}</span><span class="stg-name">${s.name}</span><span class="stg-desc">${s.desc}</span></button>`;
     });
   });
 }
@@ -546,11 +600,11 @@ function showStageDetail(id) {
     <div class="modal-field"><label>输入</label><div style="font-size:11px">${s.inputs}</div></div>
     <div class="modal-field"><label>输出</label><div style="font-size:11px">${s.outputs}</div></div>
     <div class="modal-field"><label>关联门禁</label><div style="font-size:11px">${s.gate}</div></div>`;
-  document.getElementById('stageModal').classList.add('show');
+  document.getElementById('stageModal').showModal();
   document.getElementById('stageModal').dataset.stageId = id;
 }
 
-function closeModal() { document.getElementById('stageModal').classList.remove('show'); }
+function closeModal() { document.getElementById('stageModal').close(); }
 function startStage() {
   const id = document.getElementById('stageModal').dataset.stageId;
   closeModal();
@@ -560,7 +614,7 @@ function startStage() {
 function swTab(name) {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-  event.target.classList.add('active');
+  document.querySelector('.tab[aria-controls="p-' + name + '"]').classList.add('active');
   document.getElementById('p-' + name).classList.add('active');
 }
 

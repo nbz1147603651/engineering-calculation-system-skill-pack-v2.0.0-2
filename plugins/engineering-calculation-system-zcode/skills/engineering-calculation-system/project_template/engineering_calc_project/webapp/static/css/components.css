@@ -4,7 +4,7 @@
 body {
     background: var(--ecs-color-bg);
     color: var(--ecs-color-text);
-    font-family: Arial, "Noto Sans SC", system-ui, sans-serif;
+    font-family: "Segoe UI", "Microsoft YaHei UI", "Noto Sans SC", system-ui, sans-serif;
 }
 
 .app-topbar {
@@ -13,8 +13,7 @@ body {
 }
 
 .bg-primary-gradient {
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(12px);
+    background: var(--ecs-color-surface);
 }
 
 .input-panel,
@@ -38,42 +37,68 @@ body {
     color: var(--ecs-color-text);
 }
 
-.card:hover,
-.review-card:hover {
-    border-color: var(--ecs-color-primary);
+.card-header h6, .chart-panel h6 {
+    font-weight: 650;
+}
+
+.card-header .bi, .navbar-brand .bi {
+    color: var(--ecs-color-primary);
 }
 
 .btn {
     border-radius: var(--ecs-radius-md);
     font-weight: 600;
+    --bs-btn-focus-shadow-rgb: 200, 62, 23;
 }
 
-.btn-primary {
-    background: var(--ecs-color-primary);
-    border-color: var(--ecs-color-primary);
+.btn-primary, #btnPreviewReport {
+    --bs-btn-bg: var(--ecs-color-primary);
+    --bs-btn-border-color: var(--ecs-color-primary);
+    --bs-btn-hover-bg: var(--ecs-color-primary-2);
+    --bs-btn-hover-border-color: var(--ecs-color-primary-2);
+    --bs-btn-active-bg: var(--ecs-color-primary-2);
+    --bs-btn-active-border-color: var(--ecs-color-primary-2);
+    --bs-btn-color: var(--ecs-color-surface);
+    --bs-btn-hover-color: var(--ecs-color-surface);
+    --bs-btn-active-color: var(--ecs-color-surface);
+    --bs-btn-disabled-color: var(--ecs-color-muted);
+    --bs-btn-disabled-bg: var(--ecs-color-bg);
+    --bs-btn-disabled-border-color: var(--ecs-color-border);
+    --bs-btn-disabled-opacity: 1;
 }
 
-.btn-primary:hover {
-    background: var(--ecs-color-primary-2);
-    border-color: var(--ecs-color-primary-2);
+.btn-outline-primary, .btn-outline-warning {
+    --bs-btn-color: var(--ecs-color-text);
+    --bs-btn-border-color: var(--ecs-color-border);
+    --bs-btn-hover-color: var(--ecs-color-primary-2);
+    --bs-btn-hover-bg: var(--ecs-color-accent-pale);
+    --bs-btn-hover-border-color: var(--ecs-color-primary-light);
+    --bs-btn-active-color: var(--ecs-color-surface);
+    --bs-btn-active-bg: var(--ecs-color-text);
+    --bs-btn-active-border-color: var(--ecs-color-text);
+    --bs-btn-disabled-color: var(--ecs-color-muted);
+    --bs-btn-disabled-border-color: var(--ecs-color-border);
 }
 
-.btn-outline-primary {
-    color: var(--ecs-color-primary);
-    border-color: var(--ecs-color-primary);
+.btn-outline-warning {
+    --bs-btn-color: var(--ecs-color-primary-2);
 }
 
-.btn-outline-primary:hover,
-.btn-outline-primary.active {
-    background: var(--ecs-color-accent-pale);
-    border-color: var(--ecs-color-primary-2);
-    color: var(--ecs-color-primary-2);
+.form-control:focus, .form-select:focus {
+    border-color: var(--ecs-color-primary-light);
+    box-shadow: var(--ecs-shadow-focus);
 }
 
-.btn-warning {
-    background: var(--ecs-color-accent);
-    border-color: var(--ecs-color-accent);
-    color: var(--ecs-color-text);
+.form-control, .form-select, .table {
+    font-variant-numeric: tabular-nums;
+}
+
+.table thead {
+    --bs-table-bg: var(--ecs-color-surface-muted);
+}
+
+.table tbody tr:hover {
+    --bs-table-bg-state: var(--ecs-color-surface-muted);
 }
 
 .metric-grid {
@@ -205,38 +230,210 @@ body {
     border-left-color: var(--ecs-color-accent);
 }
 
+.review-shell {
+    max-width: 1160px;
+    padding-block: clamp(0.25rem, 3vw, 3rem);
+    overflow-wrap: anywhere;
+}
+
 .review-hero {
-    align-items: flex-start;
-    background: var(--ecs-color-surface);
-    border: 1px solid var(--ecs-color-border);
-    border-radius: var(--ecs-radius-md);
     display: flex;
-    gap: 1rem;
     justify-content: space-between;
-    padding: 1.25rem;
+    align-items: flex-start;
+    gap: 1rem;
+    border-bottom: 2px solid var(--ecs-color-text);
+    padding-bottom: 1.5rem;
+}
+
+.review-hero h1 {
+    font-size: clamp(1.85rem, 3vw, 2.6rem);
+    letter-spacing: -0.04em;
+    font-weight: 650;
+}
+
+.review-hero p {
+    max-width: 78ch;
+}
+
+.review-hero div > .ecs-tag {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.review-card.card {
+    --bs-card-spacer-x: clamp(1rem, 2vw, 1.5rem);
+    --bs-card-spacer-y: 1.25rem;
+    --bs-card-cap-padding-x: var(--bs-card-spacer-x);
+    --bs-card-cap-padding-y: 0.8rem;
+}
+
+.review-card .card-header {
+    background: var(--ecs-color-surface-muted);
+}
+
+.review-card dl.row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    margin-inline: 0;
+    column-gap: 1.2rem;
+    align-items: baseline;
+}
+
+.review-card dl.row > * {
+    width: auto;
+    margin: 0;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--ecs-color-border-light);
+}
+
+.review-card dt {
+    font: 600 0.8125rem var(--bs-font-monospace);
+    color: var(--ecs-color-muted);
+}
+
+.review-card pre {
+    background: var(--ecs-color-text);
+    color: var(--ecs-color-surface-muted);
+    white-space: pre-wrap;
+    padding: 1rem;
+    border-radius: var(--ecs-radius-md);
+}
+
+.app-topbar > .container-fluid, main.container-fluid {
+    padding-inline: clamp(0.75rem, 1.5vw, 1.75rem);
+}
+
+.app-topbar .navbar-brand {
+    font-size: clamp(1rem, 1.4vw, 1.25rem);
+    letter-spacing: -0.03em;
+    white-space: normal;
+    line-height: 1.25;
+    max-width: min(23vw, 24rem);
+}
+
+.app-topbar .navbar-nav {
+    display: grid;
+    align-items: center;
+    grid-template-columns: repeat(3, max-content);
+    gap: 0 0.5rem;
+}
+
+.app-topbar .nav-item:has(#adminReviewStatus:empty) {
+    display: none;
+}
+
+.app-topbar .nav-item:last-child {
+    grid-column: 1 / -1;
+    overflow-wrap: anywhere;
+    line-height: 1.25;
+}
+
+#adminReviewStatus {
+    font-size: 0.75rem;
+    padding: 0;
+}
+
+.app-topbar .btn {
+    font-size: 0.8125rem;
+    white-space: nowrap;
+    padding-block: 0.375rem;
 }
 
 .topbar-actions {
     flex-wrap: wrap;
+    margin-left: 0.75rem;
 }
 
 .topbar-template-select {
-    max-width: 14rem;
-    min-width: 11rem;
+    width: clamp(9.5rem, 12vw, 15rem);
 }
 
-@media (max-width: 991px) {
-    .topbar-actions {
-        align-items: stretch !important;
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .app-topbar > .container-fluid {
+        flex-wrap: wrap;
+    }
+
+    .app-topbar .navbar-brand {
+        max-width: none;
+    }
+
+    .app-topbar .navbar-collapse {
+        flex-basis: 100%;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .app-topbar {
+        min-height: 56px;
+        max-height: 90dvh;
+        overflow-y: auto;
+    }
+
+    .app-topbar .navbar-brand {
+        max-width: calc(100% - 5rem);
+    }
+
+    .app-topbar .navbar-nav {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.5rem;
         margin-top: 0.75rem;
     }
 
+    .topbar-actions {
+        margin: 0.75rem 0 0.25rem;
+    }
+
     .topbar-template-select {
-        max-width: none;
-        width: 100%;
+        flex: 1 1 10rem;
     }
 
     .review-hero {
-        flex-direction: column;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 479.98px) {
+    .app-topbar .topbar-actions {
+        display: grid !important;
+        grid-template-columns: auto 1fr;
+    }
+
+    .topbar-template-select {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    #btnDownloadLatex {
+        grid-column: 1 / -1;
+    }
+
+    .review-shell { padding-inline: 0; }
+    .review-card dl.row { display: block; }
+    .review-card dl.row dt { border-bottom: 0; padding-bottom: 0; }
+    .review-card dl.row dd { padding-top: 0.15rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .btn {
+        transition: color 150ms, background-color 150ms, border-color 150ms,
+                    box-shadow 150ms, transform 120ms ease-out;
+    }
+
+    .btn:active {
+        transform: translateY(1px);
+    }
+
+    .input-panel .card, .review-hero, .review-shell .row > div,
+    .results-panel > :not(.d-none) {
+        animation: ecs-enter 240ms ease-out;
+    }
+
+    @keyframes ecs-enter {
+        from { opacity: 0; transform: translateY(5px); }
     }
 }

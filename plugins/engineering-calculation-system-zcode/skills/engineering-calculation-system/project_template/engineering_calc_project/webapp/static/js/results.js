@@ -174,7 +174,7 @@ function renderChartSvg(chart) {
 
     const palette = ["#2563eb", "#16a34a", "#dc2626", "#9333ea", "#f59e0b"];
     const left = 185;
-    const top = 40;
+    const top = chart.thresholds?.length ? 56 : 40;
     const plotWidth = 430;
     const barHeight = 12;
     const seriesGap = 5;
@@ -196,9 +196,10 @@ function renderChartSvg(chart) {
         const value = finiteNumber(threshold.value);
         if (value === null) return;
         const x = left + Math.min(Math.abs(value) * scale, plotWidth);
+        const alignEnd = x > width / 2;
         svg += `
             <line x1="${x.toFixed(2)}" y1="${top - 12}" x2="${x.toFixed(2)}" y2="${height - 30}" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4 3"></line>
-            <text x="${(x + 4).toFixed(2)}" y="${top - 18}" font-size="10" fill="#991b1b">${escapeHtml(threshold.label || "Threshold")}: ${escapeHtml(threshold.value)}</text>
+            <text x="${x.toFixed(2)}" text-anchor="${alignEnd ? "end" : "start"}" y="${top - 18}" font-size="10" fill="#991b1b">${escapeHtml(threshold.label || "Threshold")}: ${escapeHtml(threshold.value)}</text>
         `;
     });
 
@@ -223,7 +224,7 @@ function renderChartSvg(chart) {
             const y = y0 + seriesIndex * (barHeight + seriesGap);
             const barWidth = Math.min(Math.abs(value) * scale, plotWidth);
             svg += `
-                <rect x="${left}" y="${y.toFixed(2)}" width="${barWidth.toFixed(2)}" height="${barHeight}" rx="2" fill="${escapeHtml(color)}"></rect>
+                <rect class="chart-bar" x="${left}" y="${y.toFixed(2)}" width="${barWidth.toFixed(2)}" height="${barHeight}" rx="2" fill="${escapeHtml(color)}"></rect>
                 <text x="${(left + barWidth + 5).toFixed(2)}" y="${(y + 10).toFixed(2)}" font-size="10" fill="#334155">${escapeHtml(value)} ${escapeHtml(chartUnit(chart, series))}</text>
             `;
         });
@@ -288,7 +289,7 @@ function renderCharts(charts) {
                     </div>
                     <span class="badge bg-light text-dark border">${escapeHtml(chart.chart_type || "chart")}</span>
                 </div>
-                ${renderChartSvg(chart)}
+                <div class="chart-scroll">${renderChartSvg(chart)}</div>
                 ${renderChartDataTable(chart)}
                 <div class="small text-muted mt-2">
                     Source result paths: ${paths}<br>

@@ -10,15 +10,15 @@
                 <div class="card-header"><h6 class="mb-0" data-i18n="section_project">Project Information</h6></div>
                 <div class="card-body">
                     <div class="mb-2">
-                        <label class="form-label small" data-i18n="project_id">Project ID</label>
+                        <label class="form-label small" for="project_id" data-i18n="project_id">Project ID</label>
                         <input type="text" class="form-control form-control-sm" id="project_id" value="DEMO_001">
                     </div>
                     <div class="mb-2">
-                        <label class="form-label small" data-i18n="project_name">Project Name</label>
+                        <label class="form-label small" for="project_name" data-i18n="project_name">Project Name</label>
                         <input type="text" class="form-control form-control-sm" id="project_name" value="Template Demonstration Project">
                     </div>
                     <div class="mb-2">
-                        <label class="form-label small" data-i18n="case_id">Case ID</label>
+                        <label class="form-label small" for="case_id" data-i18n="case_id">Case ID</label>
                         <input type="text" class="form-control form-control-sm" id="case_id" value="DEMO_CASE_001">
                     </div>
                     <!-- Scaffold: add book-specific input cards here -->
@@ -56,7 +56,7 @@
             </div>
 
             <!-- Calculate button (sticky bottom) -->
-            <div class="sticky-bottom bg-white border-top p-3 mt-3">
+            <div class="sticky-bottom bg-white border p-2 mt-3">
                 <button class="btn btn-primary btn-lg w-100 fw-bold shadow-sm" id="btnCalculate">
                     <i class="bi bi-play-fill me-1"></i>
                     <span data-i18n="btn_calculate">Run Calculation</span>
@@ -71,7 +71,7 @@
             <!-- Placeholder -->
             <div id="resultsPlaceholder" class="text-center py-5">
                 <div class="mb-3">
-                    <i class="bi bi-clipboard2-data display-1 text-muted"></i>
+                    <i class="bi bi-clipboard2-data"></i>
                 </div>
                 <h4 class="text-muted" data-i18n="result_placeholder">Click "Run Calculation" to see results.</h4>
             </div>
